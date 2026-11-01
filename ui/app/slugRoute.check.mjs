@@ -37,6 +37,13 @@ assert.equal(homePath([ahorn, fallback]), '/default');
 assert.equal(homePath([other]), '/linde-2');
 assert.equal(homePath([]), null);
 assert.equal(pathOf(ahorn), '/ahorn');
+// The last open tree wins while it is visible; a gone, malformed or missing one falls back to the default choice.
+assert.equal(homePath([ahorn, fallback], 'ahorn'), '/ahorn');
+assert.equal(homePath([ahorn, fallback], 'gone'), '/default');
+assert.equal(homePath([other], 'ahorn'), '/linde-2');
+assert.equal(homePath([ahorn, fallback], null), '/default');
+assert.equal(homePath([ahorn, fallback], 'admin'), '/default');
+assert.equal(homePath([], 'ahorn'), null);
 
 // The switcher lists every family by name and marks the open one.
 assert.deepEqual(switcherEntries([other, ahorn], 'o'), [
