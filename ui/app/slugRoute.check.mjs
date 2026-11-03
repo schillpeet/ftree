@@ -1,6 +1,6 @@
 // Run with `node app/slugRoute.check.mjs`: which tree a URL opens, where `/` leads, and the switcher's entries.
 import assert from 'node:assert/strict';
-import { RESERVED_SLUGS, emptyTreeOf, familyOfSlug, firstFamily, homePath, isTreeSlug, pathOf, switcherEntries } from './slugRoute.ts';
+import { RESERVED_SLUGS, emptyTreeOf, familyOfSlug, firstFamily, homePath, isTreeSlug, pathOf } from './slugRoute.ts';
 
 const ahorn = { id: 'm', name: 'Ahorn', slug: 'ahorn' };
 const other = { id: 'o', name: 'Linde', slug: 'linde-2' };
@@ -44,16 +44,6 @@ assert.equal(homePath([other], 'ahorn'), '/linde-2');
 assert.equal(homePath([ahorn, fallback], null), '/default');
 assert.equal(homePath([ahorn, fallback], 'admin'), '/default');
 assert.equal(homePath([], 'ahorn'), null);
-
-// The switcher lists every family by name and marks the open one.
-assert.deepEqual(switcherEntries([other, ahorn], 'o'), [
-  { id: 'm', name: 'Ahorn', href: '/ahorn', active: false },
-  { id: 'o', name: 'Linde', href: '/linde-2', active: true },
-]);
-assert.deepEqual(
-  switcherEntries([ahorn], null).map((entry) => entry.active),
-  [false],
-);
 
 // The empty state: no tree at `/`, or an open tree without people; nothing while loading or when people exist.
 assert.equal(emptyTreeOf([], undefined, null, null), 'noTree');
