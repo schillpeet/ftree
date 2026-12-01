@@ -89,14 +89,17 @@ class TreeEventsTest {
                 header { string("Cache-Control", "no-cache, no-transform") }
             }.andReturn()
 
-    // Spring writes each event as "event:<name>" and "data:<json>" lines followed by a blank line.
+    // Spring writes each event as "event:<name>" and "data:<json>" lines followed by a blank line; like EventSource, the
+    // parser drops one space after the colon, which Spring 7.1 started to write.
     private data class Event(val name: String, val data: String)
+
+    private fun field(line: String, name: String) = line.removePrefix("$name:").removePrefix(" ")
 
     private fun MvcResult.events(): List<Event> =
         response.contentAsString.split("\n\n").mapNotNull { block ->
             val lines = block.lines()
-            val name = lines.firstOrNull { it.startsWith("event:") }?.removePrefix("event:") ?: return@mapNotNull null
-            Event(name, lines.first { it.startsWith("data:") }.removePrefix("data:"))
+            val name = lines.firstOrNull { it.startsWith("event:") }?.let { field(it, "event") } ?: return@mapNotNull null
+            Event(name, field(lines.first { it.startsWith("data:") }, "data"))
         }
 
     private fun createMember(family: UUID, email: String): String =
