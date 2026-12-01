@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.44.2](https://github.com/schillpeet/ftree/compare/v0.44.1...v0.44.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **ui:** patch critical cross-spawn cve in lockfile and image ([#387](https://github.com/schillpeet/ftree/issues/387)) ([84ac234](https://github.com/schillpeet/ftree/commit/84ac2342647cf3aa553356c05a50ca31778460be))
+
+
+### Dependencies
+
+* update dependencies with dependabot ([#378](https://github.com/schillpeet/ftree/issues/378), [#380](https://github.com/schillpeet/ftree/issues/380), [#381](https://github.com/schillpeet/ftree/issues/381), [#382](https://github.com/schillpeet/ftree/issues/382), [#383](https://github.com/schillpeet/ftree/issues/383), [#384](https://github.com/schillpeet/ftree/issues/384), [#385](https://github.com/schillpeet/ftree/issues/385))
+
 ## [0.44.1](https://github.com/schillpeet/ftree/compare/v0.44.0...v0.44.1) (2026-11-22)
 
 
