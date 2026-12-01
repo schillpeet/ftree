@@ -2,5 +2,7 @@ ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
 # Dependabot cannot lift transitive minimatch: no parent allows the patched 11.x (GHSA minimatch globparts DoS).
+# cross-env 7 and eslint 9 still pin cross-spawn 7.0.6 (CVE-2026-137199, command injection on Windows).
 overrides:
+  cross-spawn: ^7.1.0
   minimatch: ^11.0.4
