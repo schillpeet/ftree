@@ -10,13 +10,7 @@
 
 ### Dependencies
 
-* **bff:** bump gradle-wrapper from 9.9.1 to 9.9.2 in /bff ([#380](https://github.com/schillpeet/ftree/issues/380)) ([df1cd4b](https://github.com/schillpeet/ftree/commit/df1cd4bae30b5a03b9025e09d04117ef3514ba9a))
-* **bff:** bump org.springframework.boot from 4.1.2 to 4.2.0 in /bff ([#378](https://github.com/schillpeet/ftree/issues/378)) ([602dcab](https://github.com/schillpeet/ftree/commit/602dcab4713933fe5f2585ca37de92fceb5d22ab))
-* **repo:** bump ossf/scorecard-action from 2.5.0 to 2.6.0 ([#383](https://github.com/schillpeet/ftree/issues/383)) ([0ecb5c7](https://github.com/schillpeet/ftree/commit/0ecb5c78de0a8686d7e8c076aefd112f8cc8cfd2))
-* **repo:** bump swaggerapi/swagger-ui from v5.35.0 to v5.36.0 ([#382](https://github.com/schillpeet/ftree/issues/382)) ([f601333](https://github.com/schillpeet/ftree/commit/f601333f0abf4c875c6e78bef938dc1e061bb407))
-* **repo:** bump the codeql-action group across 1 directory with 3 updates ([#381](https://github.com/schillpeet/ftree/issues/381)) ([db66f04](https://github.com/schillpeet/ftree/commit/db66f0462bb7998d37c1420997238470e7a5e86e))
-* **ui:** bump fast-check from 4.10.2 to 4.11.0 in /ui ([#384](https://github.com/schillpeet/ftree/issues/384)) ([201a802](https://github.com/schillpeet/ftree/commit/201a8024d85e3d344147c0139e8e17aca57b7ab3))
-* **ui:** bump orval from 8.48.0 to 8.49.0 in /ui ([#385](https://github.com/schillpeet/ftree/issues/385)) ([eb236db](https://github.com/schillpeet/ftree/commit/eb236dbe49748022d1e4e51724575737a5ce14e7))
+* update dependencies with dependabot ([#378](https://github.com/schillpeet/ftree/issues/378), [#380](https://github.com/schillpeet/ftree/issues/380), [#381](https://github.com/schillpeet/ftree/issues/381), [#382](https://github.com/schillpeet/ftree/issues/382), [#383](https://github.com/schillpeet/ftree/issues/383), [#384](https://github.com/schillpeet/ftree/issues/384), [#385](https://github.com/schillpeet/ftree/issues/385))
 
 ## [0.44.1](https://github.com/schillpeet/ftree/compare/v0.44.0...v0.44.1) (2026-11-22)
 
