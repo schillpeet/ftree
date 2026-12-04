@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.44.3](https://github.com/schillpeet/ftree/compare/v0.44.2...v0.44.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* **bff:** tighten invitation list, request size, and live stream checks ([#397](https://github.com/schillpeet/ftree/issues/397)) ([101f784](https://github.com/schillpeet/ftree/commit/101f7845f7dd48d446347ae1462e5b653f174639))
+* **repo:** bump minimatch override to the patched version ([#388](https://github.com/schillpeet/ftree/issues/388)) ([6272d4a](https://github.com/schillpeet/ftree/commit/6272d4a4cb7edd582b95de5c2c80942373a18701))
+
+
+### Dependencies
+
+* update dependencies with dependabot ([#391](https://github.com/schillpeet/ftree/issues/391), [#392](https://github.com/schillpeet/ftree/issues/392), [#393](https://github.com/schillpeet/ftree/issues/393), [#394](https://github.com/schillpeet/ftree/issues/394), [#395](https://github.com/schillpeet/ftree/issues/395), [#396](https://github.com/schillpeet/ftree/issues/396))
+
 ## [0.44.2](https://github.com/schillpeet/ftree/compare/v0.44.1...v0.44.2) (2026-12-01)
 
 
