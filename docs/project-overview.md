@@ -519,7 +519,7 @@ A membership can name the member of the tree the person is (V29 `family_membersh
 `PUT /admin/users/{userId}` (`users.manage`) sets the present fields of `canCreateTrees` and `displayName` (blank removes it), writing `user.can-create-trees.granted` or `.revoked` and `user.display-name.changed` or `.removed` to the audit log; it no longer takes `admin`, a breaking change released as `feat(bff)!`.
 `GET /admin/invitations` (`users.view`) lists every membership of someone who never signed in, in trees outside the trash, newest first.
 `PUT /me` with `{displayName}` sets the caller's own display name, and `GET /me` now also returns `id`, `displayName` (the name, else the email before the `@`), and `customName`.
-`GET /me/invitations` lists the invitations the caller sent (`users.invited_by`, not to themselves) as `{email, familyId, familyName, role, invitedAt, status}`, pending (never signed in) first, then newest first.
+`GET /me/invitations` lists the roles the caller gave to other people (`family_memberships.granted_by`, so no role they hold in another tree) as `{email, familyId, familyName, role, invitedAt, status}`, pending (never signed in) first, then newest first.
 Admins outside an admin session (the tree host) keep `admin` false but get the permissions of `canCreateTrees` (`dev.tools`), never admin-only ones.
 Every change of a role or a global right publishes `AccessChanged` (the email and the tree, or null for a global right) once the transaction commits, through `AccessEvents`; `AccessSync` listens to it.
 `AccessSync` (`bff/.../auth/access/`) keeps the Cloudflare Access group `ftree users` equal to everyone with access: the bootstrap admins, `users.admin`, `can_create_trees`, and everyone with a membership, also in a tree in the trash until it is purged.
@@ -628,6 +628,7 @@ Presence naming a member of another family, or none, answers 400 `INVALID_REQUES
 Opening a stream adds the tab to the presence as well, and closing it removes the tab, unless the server ended it after its 30 minutes, because `EventSource` reconnects right away.
 A tab that neither opens a stream nor sends presence for 60 seconds leaves; clients send presence at least every 30 seconds, and each user keeps at most 10 tabs per family.
 Every 20 seconds each stream gets a heartbeat comment, which keeps proxies from closing it and finds streams whose browser has gone; a stream whose user lost `tree.view` in the family ends then.
+The heartbeat reads the user's rights from the database again, so a role removed after the stream opened ends it.
 The stream answers with `Cache-Control: no-cache, no-transform`, because without `no-transform` the UI's `/api` rewrite gzips it and holds every event until the stream ends (checked with Next 16.4.2 in `next dev` and the standalone build).
 Whether Cloudflare Access and cloudflared deliver the events without delay is not verified yet; if not, a cloudflared ingress rule can route `/api/families/*/events` straight to the BFF.
 An open stream holds no database connection: `spring.jpa.open-in-view` is off, because with it each stream kept the connection of its opening checks for up to 30 minutes and about ten open trees used up the 10-connection pool, after which every request failed until the BFF restarted.

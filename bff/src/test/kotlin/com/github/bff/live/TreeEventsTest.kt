@@ -186,6 +186,18 @@ class TreeEventsTest {
     }
 
     @Test
+    fun `a heartbeat ends the streams of someone who lost their role`() {
+        stream(visible, "editor@example.com")
+        broadcaster.heartbeat()
+        assertEquals(1, presence.inFamily(visible).size)
+
+        jdbc.update("DELETE FROM family_memberships WHERE family_id = ? AND email = ?", visible, "editor@example.com")
+        broadcaster.heartbeat()
+
+        assertEquals(emptyList(), presence.inFamily(visible))
+    }
+
+    @Test
     fun `deleting a family tells its streams, ends them, and clears its presence`() {
         val family = familyRepository.saveAndFlush(FamilyEntity(name = "Live delete ${UUID.randomUUID()}")).id
         val admin = stream(family, "admin@example.com")
