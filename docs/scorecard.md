@@ -37,4 +37,4 @@ Binary-Artifacts also needs `actions: read` on the Scorecard job to list the `gr
 ## Ignored advisories
 
 `ui/osv-scanner.toml` and `api/osv-scanner.toml` let the Vulnerabilities check skip advisories that do not apply, each with a reason and an `ignoreUntil` date.
-Today that is only GHSA-g3hv-75wg-m249 in `minimatch`, which only ESLint and Spectral use and which is in no image, until 2027-01-31.
+Today both lists are empty, because the `minimatch` override in each `pnpm-workspace.yaml` lifts every copy to a patched 11.x.

@@ -1,5 +1,6 @@
 ignoredBuiltDependencies:
   - "@scarf/scarf"
-# Dependabot cannot lift transitive minimatch: no parent allows the patched 11.x (GHSA minimatch globparts DoS).
+# Dependabot cannot lift transitive minimatch: no parent allows the patched 11.x (GHSA minimatch globparts DoS,
+# then GHSA-cf2h-pxjq-68xw mergeRows quadratic compile and GHSA-c859-jr93-m5j4 escape() bypass, fixed in 11.0.8).
 overrides:
-  minimatch: ^11.0.4
+  minimatch: ^11.0.10
