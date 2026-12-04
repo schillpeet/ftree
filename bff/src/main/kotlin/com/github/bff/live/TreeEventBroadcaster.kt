@@ -1,5 +1,6 @@
 package com.github.bff.live
 
+import com.github.bff.auth.AccessPolicy
 import com.github.bff.auth.CurrentUser
 import com.github.bff.auth.Permission
 import com.github.bff.generated.model.FamilyEvent
@@ -24,6 +25,7 @@ import java.util.concurrent.CopyOnWriteArraySet
 class TreeEventBroadcaster(
     private val presence: PresenceRegistry,
     private val familyVisibility: FamilyVisibility,
+    private val accessPolicy: AccessPolicy,
 ) {
     private class Stream(val familyId: UUID, val user: CurrentUser, val clientId: String, val emitter: SseEmitter) {
         // Whether closing the stream takes the client out of the presence; a stream that merely timed out is
@@ -71,11 +73,15 @@ class TreeEventBroadcaster(
     }
 
     // A comment keeps proxies from closing idle streams and finds the ones whose browser has gone. Streams of users
-    // who lost access to the family end, so they get the 404 when EventSource reconnects.
+    // who lost access to the family end, so they get the 404 when EventSource reconnects. The rights are read again,
+    // since the stream's user holds those from when it opened.
     @Scheduled(fixedRateString = "\${app.live.heartbeat:20s}", initialDelayString = "\${app.live.heartbeat:20s}")
     fun heartbeat() {
         streams.forEach { stream ->
-            val allowed = runCatching { familyVisibility.roleIn(stream.familyId, stream.user) }.getOrNull()
+            val allowed = runCatching {
+                val user = stream.user.copy(access = accessPolicy.accessOf(stream.user.email, stream.user.adminSession))
+                familyVisibility.roleIn(stream.familyId, user)
+            }.getOrNull()
                 ?.let { Permission.TREE_VIEW in it.permissions } ?: false
             if (allowed) deliver(stream, SseEmitter.event().comment("heartbeat")) else end(stream, leaves = true)
         }

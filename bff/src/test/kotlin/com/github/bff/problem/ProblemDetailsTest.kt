@@ -1,5 +1,7 @@
 package com.github.bff.problem
 
+import com.github.bff.BodyLimitFilter
+import com.github.bff.MAX_BODY_BYTES
 import com.github.bff.auth.CLOUDFLARE_ACCESS_JWT_HEADER
 import com.github.bff.auth.CloudflareTestDecoder
 import com.github.bff.auth.CloudflareTestTokens.token
@@ -165,6 +167,14 @@ class ProblemDetailsTest {
             contentType = MediaType.IMAGE_PNG
             content = ByteArray(2 * 1024 * 1024 + 1)
         }.problem(ProblemCode.PHOTO_TOO_LARGE, 413, "/families/$family/photo")
+        // Past the cap for any body, BodyLimitFilter stops reading it.
+        mockMvc.put("/families/$family/photo") {
+            header(CLOUDFLARE_ACCESS_JWT_HEADER, admin)
+            contentType = MediaType.IMAGE_PNG
+            content = ByteArray(MAX_BODY_BYTES + 1)
+        }.problem(ProblemCode.PHOTO_TOO_LARGE, 413, "/families/$family/photo") {
+            jsonPath("$.detail") { value(BodyLimitFilter.TOO_LARGE) }
+        }
         mockMvc.put("/families/$family/photo") {
             header(CLOUDFLARE_ACCESS_JWT_HEADER, admin)
             contentType = MediaType.IMAGE_GIF
