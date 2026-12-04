@@ -109,10 +109,10 @@ class PeopleService(
     fun invitations(): List<AdminInvitation> =
         invitationRows("u.first_seen IS NULL", "m.granted_at DESC, u.email, f.id").map { it.first }
 
-    // The memberships of other people the person invited (users.invited_by), in a tree outside the trash: pending ones first,
-    // then the newest.
+    // The roles the person gave to other people (family_memberships.granted_by), in a tree outside the trash: pending ones
+    // first, then the newest. Roles those people hold in other trees are not the person's to see.
     fun invitationsSentBy(email: String): List<MyInvitation> =
-        invitationRows("u.invited_by = ? AND u.email <> u.invited_by", "(u.first_seen IS NULL) DESC, m.granted_at DESC, u.email, f.id", email.normalizedEmail())
+        invitationRows("m.granted_by = ? AND m.email <> m.granted_by", "(u.first_seen IS NULL) DESC, m.granted_at DESC, u.email, f.id", email.normalizedEmail())
             .map { (invitation, pending) ->
                 MyInvitation(
                     invitation.email,
