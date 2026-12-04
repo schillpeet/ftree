@@ -39,7 +39,7 @@ class MyInvitationsTest {
     private val accepted = "accepted-$run@example.com"
 
     @Test
-    fun `lists the invitations the caller sent, pending first, without trashed trees or others' invitations`() {
+    fun `lists the invitations the caller sent, pending first, without trashed trees, others' invitations, or the invited people's other trees`() {
         val tree = familyRepository.saveAndFlush(FamilyEntity(name = "Mine $run", slug = "mine-$run")).id
         val trashed = familyRepository.saveAndFlush(FamilyEntity(name = "Trashed $run", slug = "trashed-$run", deletedAt = Instant.now())).id
         memberships.grant(tree, sender, Role.OWNER, sender)
@@ -47,6 +47,10 @@ class MyInvitationsTest {
         memberships.grant(tree, pending, Role.VISITOR, sender)
         memberships.grant(trashed, pending, Role.VISITOR, sender)
         memberships.grant(tree, "other-$run@example.com", Role.VISITOR, "someone-$run@example.com")
+        // The invited person's own tree and one a third person invited them to stay out of the sender's list.
+        val theirs = familyRepository.saveAndFlush(FamilyEntity(name = "Theirs $run", slug = "theirs-$run")).id
+        memberships.grant(theirs, accepted, Role.OWNER, accepted)
+        memberships.grant(theirs, pending, Role.VISITOR, accepted)
         jdbc.update("UPDATE users SET first_seen = now(), last_seen = now() WHERE email = ?", accepted)
 
         mockMvc.get("/me/invitations") { header(CLOUDFLARE_ACCESS_JWT_HEADER, token(email = sender)) }.andExpect {

@@ -1425,7 +1425,7 @@ export const getListMyInvitationsUrl = () => {
 }
 
 /**
- * The memberships in trees outside the trash of people the caller invited, pending ones (the person never signed in) first, then the newest first.
+ * The roles the caller gave to other people in trees outside the trash, pending ones (the person never signed in) first, then the newest first.
  * @summary List the invitations the signed-in user sent
  */
 export const listMyInvitations = async ( options?: RequestInit): Promise<listMyInvitationsResponse> => {
