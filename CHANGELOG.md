@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.44.3](https://github.com/schillpeet/ftree/compare/v0.44.2...v0.44.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* **bff:** tighten invitation list, request size, and live stream checks ([#397](https://github.com/schillpeet/ftree/issues/397)) ([101f784](https://github.com/schillpeet/ftree/commit/101f7845f7dd48d446347ae1462e5b653f174639))
+* **repo:** bump minimatch override to the patched version ([#388](https://github.com/schillpeet/ftree/issues/388)) ([6272d4a](https://github.com/schillpeet/ftree/commit/6272d4a4cb7edd582b95de5c2c80942373a18701))
+
+
+### Dependencies
+
+* **bff:** bump gradle-wrapper from 9.9.2 to 9.9.3 in /bff ([#393](https://github.com/schillpeet/ftree/issues/393)) ([95fdfaf](https://github.com/schillpeet/ftree/commit/95fdfaf052f2bd07150323468ad6c76a594170d3))
+* **bff:** bump org.openapi.generator from 7.27.0 to 7.28.0 in /bff ([#391](https://github.com/schillpeet/ftree/issues/391)) ([5cecc5a](https://github.com/schillpeet/ftree/commit/5cecc5ada3dc747b0b538c4741d2c0a389dcfc32))
+* **repo:** bump postgres from 17.11 to 17.12 ([#392](https://github.com/schillpeet/ftree/issues/392)) ([0d29561](https://github.com/schillpeet/ftree/commit/0d29561b90499e03633bceef4683f0fa610477db))
+* **ui:** bump @types/node from 26.6.6 to 26.6.11 in /ui ([#396](https://github.com/schillpeet/ftree/issues/396)) ([7820d8c](https://github.com/schillpeet/ftree/commit/7820d8cfe93add9defb379a3f4e96e6f56175091))
+* **ui:** bump @types/react from 19.3.0 to 19.3.3 in /ui ([#394](https://github.com/schillpeet/ftree/issues/394)) ([8c82131](https://github.com/schillpeet/ftree/commit/8c821311e74c5cb52407cf11adccc393b74320db))
+* **ui:** bump orval from 8.49.0 to 8.51.0 in /ui ([#395](https://github.com/schillpeet/ftree/issues/395)) ([d9a9e7a](https://github.com/schillpeet/ftree/commit/d9a9e7aca8edc8f378d093554344a7e6a5b5abad))
+
 ## [0.44.2](https://github.com/schillpeet/ftree/compare/v0.44.1...v0.44.2) (2026-12-01)
 
 
