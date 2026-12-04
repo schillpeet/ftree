@@ -1,9 +1,12 @@
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
-# Dependabot cannot lift transitive minimatch: no parent allows the patched 11.x (GHSA minimatch globparts DoS,
-# then GHSA-cf2h-pxjq-68xw mergeRows quadratic compile and GHSA-c859-jr93-m5j4 escape() bypass, fixed in 11.0.8).
-# cross-env 7 and eslint 9 still pin cross-spawn 7.0.6 (CVE-2026-137199, command injection on Windows).
+# minimatch: the parents ask for ^3.1.x (eslint, @eslint/*) or ^10.2.2 (@typescript-eslint/typescript-estree), so
+# Dependabot cannot lift them to a patched 11.x. 11.0.10 fixes GHSA-g3hv-75wg-m249 (globparts DoS, < 11.0.1),
+# GHSA-cf2h-pxjq-68xw (mergeRows quadratic compile, < 11.0.7), GHSA-hqmv-qgp3-jx75 (pattern cache memory exhaustion,
+# < 11.0.8) and GHSA-c859-jr93-m5j4 (escape() matches more or less than the literal, < 11.0.8).
+# cross-spawn: cross-env 7, eslint 9 and execa 9 ask for ^7.0.1 or ^7.0.6, which still admits the vulnerable 7.0.x;
+# this floor keeps every copy at the fixed 7.1.x (GHSA-ghv9-86vm-4v8m, CVE-2026-137199, command injection on Windows).
 overrides:
   cross-spawn: ^7.1.0
   minimatch: ^11.0.10

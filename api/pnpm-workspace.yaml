@@ -1,6 +1,8 @@
 ignoredBuiltDependencies:
   - "@scarf/scarf"
-# Dependabot cannot lift transitive minimatch: no parent allows the patched 11.x (GHSA minimatch globparts DoS,
-# then GHSA-cf2h-pxjq-68xw mergeRows quadratic compile and GHSA-c859-jr93-m5j4 escape() bypass, fixed in 11.0.8).
+# minimatch: the parents ask for ^3.1.x (@stoplight/spectral-core, glob 7), so Dependabot cannot lift them to a
+# patched 11.x. 11.0.10 fixes GHSA-g3hv-75wg-m249 (globparts DoS, < 11.0.1), GHSA-cf2h-pxjq-68xw (mergeRows quadratic
+# compile, < 11.0.7), GHSA-hqmv-qgp3-jx75 (pattern cache memory exhaustion, < 11.0.8) and GHSA-c859-jr93-m5j4
+# (escape() matches more or less than the literal, < 11.0.8).
 overrides:
   minimatch: ^11.0.10
