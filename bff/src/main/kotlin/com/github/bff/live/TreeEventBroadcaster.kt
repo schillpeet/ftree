@@ -100,7 +100,11 @@ class TreeEventBroadcaster(
 
     private fun end(stream: Stream, leaves: Boolean) {
         stream.leaves = leaves
-        runCatching { stream.emitter.complete() }
+        try {
+            stream.emitter.complete()
+        } catch (_: Exception) {
+            // Already completed or the browser has gone.
+        }
         closed(stream)
     }
 
@@ -122,7 +126,11 @@ class TreeEventBroadcaster(
         } catch (exception: Exception) {
             // The browser has gone.
             log.debug("Closing an event stream that could not be written", exception)
-            runCatching { stream.emitter.completeWithError(exception) }
+            try {
+                stream.emitter.completeWithError(exception)
+            } catch (_: Exception) {
+                // Already completed.
+            }
             closed(stream)
         }
     }

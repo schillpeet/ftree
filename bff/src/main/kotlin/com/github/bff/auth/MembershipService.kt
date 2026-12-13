@@ -91,8 +91,8 @@ class MembershipService(
     // Locks the family row, so concurrent changes to its memberships run one after another and cannot remove the last
     // two owners at once.
     private fun lockedRoleOf(familyId: UUID, email: String): Role? {
-        jdbc.query("SELECT id FROM families WHERE id = ? FOR UPDATE", { rs, _ -> rs.getObject(1) }, familyId)
-            .ifEmpty { throw ApiProblem(ProblemCode.NOT_FOUND) }
+        val family = jdbc.query("SELECT id FROM families WHERE id = ? FOR UPDATE", { rs, _ -> rs.getObject(1) }, familyId)
+        if (family.isEmpty()) throw ApiProblem(ProblemCode.NOT_FOUND)
         return jdbc.query(
             "SELECT role FROM family_memberships WHERE family_id = ? AND email = ?",
             { rs, _ -> Role.valueOf(rs.getString(1).uppercase()) },
