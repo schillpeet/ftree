@@ -4,5 +4,9 @@ ignoredBuiltDependencies:
 # patched 11.x. 11.0.10 fixes GHSA-g3hv-75wg-m249 (globparts DoS, < 11.0.1), GHSA-cf2h-pxjq-68xw (mergeRows quadratic
 # compile, < 11.0.7), GHSA-hqmv-qgp3-jx75 (pattern cache memory exhaustion, < 11.0.8) and GHSA-c859-jr93-m5j4
 # (escape() matches more or less than the literal, < 11.0.8).
+# glob: @rollup/plugin-commonjs ~22.0.2 (from @stoplight/spectral-ruleset-bundler) asks for ^7.1.6, so Dependabot
+# cannot lift it to a patched 14.x. 14.0.6 fixes GHSA-c6wh-w8c3-cv3g (absolute ignore pattern bypassed when root/cwd
+# contains braces, <= 14.0.5); the plugin only calls glob.sync(), which 14.x still provides.
 overrides:
+  glob: ^14.0.6
   minimatch: ^11.0.10
