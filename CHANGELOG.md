@@ -5,14 +5,7 @@
 
 ### Dependencies
 
-* **bff:** bump gradle-wrapper from 9.9.3 to 9.9.4 in /bff ([#404](https://github.com/schillpeet/ftree/issues/404)) ([1542bbd](https://github.com/schillpeet/ftree/commit/1542bbd13b7c6ce189d8c5b3ef64830e3c041564))
-* **repo:** bump googleapis/release-please-action from 5.0.0 to 5.0.3 ([#407](https://github.com/schillpeet/ftree/issues/407)) ([74fae38](https://github.com/schillpeet/ftree/commit/74fae38dea48c2b1272cd49684eb896517385aa2))
-* **repo:** bump gradle/actions/setup-gradle from 6.4.1 to 6.5.0 ([#408](https://github.com/schillpeet/ftree/issues/408)) ([7f8676b](https://github.com/schillpeet/ftree/commit/7f8676bb54995c0dfd24ca29f0fb151ad15bfa00))
-* **repo:** bump gradle/actions/wrapper-validation from 6.4.1 to 6.5.0 ([#406](https://github.com/schillpeet/ftree/issues/406)) ([efcb890](https://github.com/schillpeet/ftree/commit/efcb890047d3f5d5a6a1fc4e17414525625b10a7))
-* **repo:** bump the codeql-action group with 3 updates ([#405](https://github.com/schillpeet/ftree/issues/405)) ([749fa2b](https://github.com/schillpeet/ftree/commit/749fa2bccef8fd54240ad899ae08ded9d4c1beba))
-* **ui:** bump @types/node from 26.6.11 to 26.6.12 in /ui ([#409](https://github.com/schillpeet/ftree/issues/409)) ([d9abfa6](https://github.com/schillpeet/ftree/commit/d9abfa6108719f9d82058c63b93e2d4cc5cfa168))
-* **ui:** bump @types/react from 19.3.3 to 19.3.4 in /ui ([#411](https://github.com/schillpeet/ftree/issues/411)) ([b0ee875](https://github.com/schillpeet/ftree/commit/b0ee875393a7442e1fb2c94d9c7204fdb4cee199))
-* **ui:** bump orval from 8.52.0 to 8.53.0 in /ui ([#410](https://github.com/schillpeet/ftree/issues/410)) ([55ebcc1](https://github.com/schillpeet/ftree/commit/55ebcc1857e69b60b98f11cb14e732afdea75b82))
+* update dependencies with dependabot ([#404](https://github.com/schillpeet/ftree/issues/404), [#405](https://github.com/schillpeet/ftree/issues/405), [#406](https://github.com/schillpeet/ftree/issues/406), [#407](https://github.com/schillpeet/ftree/issues/407), [#408](https://github.com/schillpeet/ftree/issues/408), [#409](https://github.com/schillpeet/ftree/issues/409), [#410](https://github.com/schillpeet/ftree/issues/410), [#411](https://github.com/schillpeet/ftree/issues/411))
 
 ## [0.44.3](https://github.com/schillpeet/ftree/compare/v0.44.2...v0.44.3) (2026-12-13)
 
