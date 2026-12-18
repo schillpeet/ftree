@@ -57,3 +57,6 @@ examples/
 
 # blender scenes are rebuilt from docs/design/blender/tree.py
 docs/design/blender/*.blend*
+
+# Superpowers writes implementation plans here; they are only needed while a change is being built.
+/docs/superpowers/plans/

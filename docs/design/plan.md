@@ -8,7 +8,7 @@ Journeys: N new user, I invited user, R returning user, V signed-out visitor ([j
 
 ## 1. [x] `feat(ui): introduce the horizont design system` (N I R V)
 
-- Design tokens in `ui/`, `data-theme` from the appearance, fonts via `next/font`, appearances renamed to "3D" and "TRON" – [implementation plan](../superpowers/plans/2026-11-01-design-tokens.md).
+- Design tokens in `ui/`, `data-theme` from the appearance, fonts via `next/font`, appearances renamed to "3D" and "TRON".
 - Header with family switcher, theme and language segments, and burger menu top right.
 - Bottom dock; "Mitglied hinzufügen" moves out of the burger menu into the dock's "Person".
 - Evolution panel only with "Entwicklertools", behind a header button with DEV badge; crown, spacing, and the tiered tree (`organicExperimental`) move behind it.
@@ -33,7 +33,7 @@ Journeys: N new user, I invited user, R returning user, V signed-out visitor ([j
 
 ## 5. [x] `feat(ui): add public landing page with example family` (V)
 
-- Landing page at `/home`, public through a Cloudflare Access bypass (ftree-infra); `/` redirects there and the header logo links there – [implementation plan](../superpowers/plans/2026-11-01-landing-page.md).
+- Landing page at `/home`, public through a Cloudflare Access bypass (ftree-infra); `/` redirects there and the header logo links there.
 - Read-only example family bundled with the UI, no BFF call.
 - Lower and closer camera, warmer horizon light, and a new still for the landing.
 
@@ -45,6 +45,7 @@ These stood in the design before but are not in `ui/`; they stay ideas until a P
 - Invitation task list: a fourth task, "a memory".
 - Welcome card: an optional birth year and the link "Erst die Beispielfamilie ansehen".
 - Quick-add popover: a "Jahr" field.
+- Both year fields were left out on purpose (2026-11-01): `birthDate` is a full date, so a bare year would store a false 1 January; they first need a way to store a year alone.
 - Person panel: the eyebrow "AUSGEWÄHLT" in `--font-mono` and `--accent`.
 
 ## Next round: TRON redesign

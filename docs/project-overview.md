@@ -53,6 +53,7 @@ The scene's canvas shows the theme's background until its first frame, so the ex
 `/home` and its subpages, `/terms`, `/privacy`, `/imprint`, `/icon.svg`, and `/_next/static` are reachable without a login; every other page and `/api/*` stay behind Cloudflare Access.
 At the edge `/` redirects to `/home`, before the Access check.
 The UI reads its colours, radii, sizes, and fonts from design tokens (`ui/app/tokens.css`, a copy of `docs/design/tokens.css` that `tokens.check.mjs` keeps equal) and switches between the 3D and TRON themes through `data-theme` on `<html>`, set from the appearance by `ThemeRoot`; the stored appearances `organic` and `organicExperimental` are 3D, `experimental` is TRON.
+The fonts come from `next/font/google` (`ui/app/fonts.ts`), which downloads them at build time, so building the UI needs network access.
 The 3D | GRID segment switches between the organic tree (default) and an experimental view, remembered per browser in `localStorage`.
 In TRON an "Animation" toggle sits left of the 3D | GRID segment (`ui/app/motion.ts`); it is on by default, remembered per browser in `localStorage` (`ftree.motion`), and set on `<html>` as `data-motion` by `ThemeRoot`.
 The TRON horizon and rides play only with the animation toggle on and the system not asking for reduced motion; the toggle never overrides the system setting.
