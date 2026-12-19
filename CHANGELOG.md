@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.45.0](https://github.com/schillpeet/ftree/compare/v0.44.5...v0.45.0) (2026-12-19)
+
+
+### Features
+
+* **repo:** block private names in commits ([#416](https://github.com/schillpeet/ftree/issues/416)) ([01c15b5](https://github.com/schillpeet/ftree/commit/01c15b58a2de60d8aa5e69a66cc136b56f436535))
+
 ## [0.44.5](https://github.com/schillpeet/ftree/compare/v0.44.4...v0.44.5) (2026-12-19)
 
 
