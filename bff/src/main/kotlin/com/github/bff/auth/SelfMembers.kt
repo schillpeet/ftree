@@ -24,8 +24,8 @@ class SelfMembers(private val jdbc: JdbcTemplate, private val auditLog: AuditLog
     // someone else holds it. Locks the family row, so two people cannot claim the same member at once.
     @Transactional
     fun requireLinkable(familyId: UUID, email: String, memberId: UUID) {
-        jdbc.query("SELECT id FROM families WHERE id = ? FOR UPDATE", { rs, _ -> rs.getObject(1) }, familyId)
-            .ifEmpty { throw ApiProblem(ProblemCode.NOT_FOUND) }
+        val family = jdbc.query("SELECT id FROM families WHERE id = ? FOR UPDATE", { rs, _ -> rs.getObject(1) }, familyId)
+        if (family.isEmpty()) throw ApiProblem(ProblemCode.NOT_FOUND)
         val exists = jdbc.queryForObject(
             "SELECT count(*) FROM members WHERE id = ? AND family_id = ?",
             Int::class.java, memberId, familyId,
