@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          sparse-checkout: .githooks
+          fetch-depth: 2 # the merge commit and its first parent, the base branch, for the diff
           persist-credentials: false
 
       # The title becomes the commit on main when the pull request is squash-merged.
@@ -36,3 +36,23 @@ jobs:
             .githooks/commit-msg <(printf '%s\n' "$line") || status=1
           done < <(printf '%s\n' "$PR_BODY" | sed -n '/^BEGIN_COMMIT_OVERRIDE/,/^END_COMMIT_OVERRIDE/{/_COMMIT_OVERRIDE/d;p;}')
           exit $status
+
+      - name: Test the private data check
+        run: node .github/scripts/check-private-data.check.mjs
+
+      # The log of a public repository is public, so the script only prints the file and line of a finding.
+      # Pull requests from forks and Dependabot get no secrets; for them only local paths are checked.
+      - name: Check the changes for private data
+        env:
+          PRIVATE_NAMES: ${{ secrets.PRIVATE_NAMES }}
+        run: node .github/scripts/check-private-data.mjs --range HEAD^1 HEAD
+
+      - name: Check the title, branch and description for private data
+        if: github.event.pull_request.user.login != 'dependabot[bot]' # quotes the release notes of others
+        env:
+          PRIVATE_NAMES: ${{ secrets.PRIVATE_NAMES }}
+          PR_TEXT: |
+            ${{ github.event.pull_request.title }}
+            ${{ github.head_ref }}
+            ${{ github.event.pull_request.body }}
+        run: node .github/scripts/check-private-data.mjs --message <(printf '%s\n' "$PR_TEXT")

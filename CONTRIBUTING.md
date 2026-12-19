@@ -47,7 +47,27 @@ Read the overview before changing product behavior, data, or architecture, and k
 
 3. Do not edit generated API code. Change [`api/openapi.yaml`](api/openapi.yaml) and regenerate (`(cd ui && pnpm api:generate)`; the backend regenerates on build).
 
-4. Family relationships and identifying information are sensitive. Do not assume public access, and define authorization and sharing rules before implementing anything that shares data.
+4. Never add personal data of real people, not even in tests; see [Keep personal data out](#keep-personal-data-out).
+
+5. Family relationships and identifying information are sensitive. Do not assume public access, and define authorization and sharing rules before implementing anything that shares data.
+
+## Keep personal data out
+
+This repository is public, and what is pushed once stays in its history, in forks, and in clones. To protect your own privacy and that of your family and friends, no data of real people belongs here: not in code, tests, docs, screenshots, commit messages, or pull requests.
+
+- Use invented names, for example the fictional family "Linde" with the slug `fam-linde`, and repository-relative paths instead of `/Users/<name>/…`. [`AGENTS.md`](AGENTS.md) gives coding agents the same rule.
+- `./setup.sh` enables git hooks that stop a commit with an absolute local path or a name from your own list. The list is optional but recommended if you try ftree with your real family: put the names into `~/.config/ftree/private-names.txt`, outside the repository, and never commit it.
+
+  ```text
+  # one name per line, whole words, upper and lower case are the same
+  Firstname
+  Firstname Lastname
+  # a * at the end also matches longer words
+  Lastname*
+  ```
+
+- The hooks and the `validate` check run [`check-private-data.mjs`](.github/scripts/check-private-data.mjs), which reports the file and line of a finding but never the text. On pull requests from forks the check knows no names and only finds local paths, so your own list is what protects you.
+- If personal data was pushed anyway, do not just delete it in a new commit and do not open a public issue; report it as described in [`SECURITY.md`](SECURITY.md#personal-data-in-the-repository).
 
 ## Check your change
 
