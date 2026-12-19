@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.44.5](https://github.com/schillpeet/ftree/compare/v0.44.4...v0.44.5) (2026-12-19)
+
+
+### Bug Fixes
+
+* **repo:** point changelog links to the rewritten history ([#414](https://github.com/schillpeet/ftree/issues/414)) ([8636864](https://github.com/schillpeet/ftree/commit/8636864f8f1b6b8b9ce6c7295165448acd5e82ce))
+
 ## [0.44.4](https://github.com/schillpeet/ftree/compare/v0.44.3...v0.44.4) (2026-12-18)
 
 
