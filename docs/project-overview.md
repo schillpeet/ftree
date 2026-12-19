@@ -838,6 +838,10 @@ A PR that bundles several independently releasable changes lists them in a `BEGI
 The commits inside a PR do not reach `main` and need no particular format.
 The PR-title workflow runs `.githooks/commit-msg` on the title and on every line of a commit override, rejecting messages that do not follow the lowercase `<type>(<scope>): <message>` convention.
 `./setup.sh` sets `core.hooksPath` to `.githooks`, so the same hook rejects such commit messages locally.
+The same workflow runs `.github/scripts/check-private-data.mjs` on the added lines, file names, title, branch name, and description of a pull request, and fails on a name from the `PRIVATE_NAMES` secret or an absolute local path such as `/Users/<name>/`.
+It prints only the file and line of a finding, because the workflow log is public.
+Pull requests from forks and Dependabot get no secrets, so only local paths are checked there.
+The `pre-commit` and `commit-msg` hooks run the same check locally with the names from `~/.config/ftree/private-names.txt`, which stays outside the repository.
 Configure its status check as required in GitHub branch protection so invalid titles cannot be merged.
 A malformed or capitalized title can be ignored by release-please even when the commits inside the PR contain valid conventional commit messages, resulting in a missing version bump or changelog entry.
 Merge commits would list each change twice, because release-please also parses the PR title in the merge commit body.

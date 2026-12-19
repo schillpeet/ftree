@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Stops a commit that adds a private name or a local path. Enabled locally by ./setup.sh.
+set -euo pipefail
+exec node "$(dirname "$0")/../.github/scripts/check-private-data.mjs" --staged

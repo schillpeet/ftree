@@ -6,6 +6,10 @@
 - `api/openapi.yaml` defines the member contract; `ui/` and `bff/` generate clients/interfaces from it. Do not edit generated files; update the spec and regenerate instead.
 - For Next.js work, also follow `ui/AGENTS.md`, whose Next.js rules block `next dev` maintains, and resolve the installed Next.js documentation from `ui/` (for example, `ui/node_modules/next/dist/docs/`).
 - Treat family relationships and identifying information as sensitive. Do not assume public access; define authorization and sharing rules before implementing shared data.
+- This repository is public: use only invented names and neutral slugs (for example the family "Linde", `fam-linde`) in code, tests, docs, screenshots, commit messages, and pull requests, never names of real people or their relationships.
+- Never commit absolute local paths such as `/Users/<name>/…`; use repository-relative paths or `$HOME`.
+- Keep plans and briefs that need real test data in the private `ftree-infra` repository.
+- Before asking for commit approval, run `node .github/scripts/check-private-data.mjs --staged`, read the diff for real names the list does not know, and report findings by file and line without repeating the name. Never bypass the hooks with `--no-verify`.
 - Keep the UI and BFF in this repository. Avoid adding more services until there is a concrete need for them.
 - Keep the overview accurate as behavior and decisions change, and distinguish implemented features from planned work.
 - Write `docs/project-overview.md` with one sentence per line, and add new behavior as new lines in the matching section of "Current State" instead of extending existing sentences; parallel branches then rarely conflict there.

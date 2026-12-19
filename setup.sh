@@ -99,7 +99,8 @@ else
   exit 1
 fi
 
-# The commit-msg hook checks every commit message against the convention in CONTRIBUTING.md.
+# The commit-msg hook checks every commit message against the convention in CONTRIBUTING.md; it and the pre-commit hook
+# also stop private names and local paths.
 git -C "$ROOT" config core.hooksPath .githooks
 ok "git hooks enabled (.githooks)"
 

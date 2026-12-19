@@ -13,6 +13,12 @@ Include what is affected (UI, BFF, API, Helm chart), how to reproduce it, and wh
 ftree is maintained in spare time: expect an answer within a week and a fix or a decision within 30 days.
 Once a fix is released, the advisory is published, and you are credited unless you prefer not to be.
 
+## Personal data in the repository
+
+If you find data of real people in this repository, its history, or a pull request, report it privately in the same way, and not in a public issue, which would draw attention to it.
+Name the file, commit, or pull request, but do not repeat the data itself.
+How to keep such data out of your own changes is described in [`CONTRIBUTING.md`](CONTRIBUTING.md#keep-personal-data-out).
+
 ## Scope
 
 In scope: the code in this repository and the published images and Helm chart.

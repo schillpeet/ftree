@@ -6,6 +6,9 @@ set -euo pipefail
 
 subject="$(head -n 1 "$1")"
 
+# CI checks the title and description of a pull request for private data in a step of its own.
+[[ -n "${STRICT:-}" ]] || node "$(dirname "$0")/../.github/scripts/check-private-data.mjs" --message "$1"
+
 # Locally, merge commits and the fixup!/squash! commits of `git commit --fixup` are rewritten before they reach main;
 # CI sets STRICT=1 for pull request titles.
 [[ -z "${STRICT:-}" && "$subject" =~ ^(Merge\ |fixup!\ |squash!\ |amend!\ ) ]] && exit 0
