@@ -5,8 +5,7 @@
 
 ### Dependencies
 
-* **bff:** bump org.springframework.boot from 4.2.0 to 4.2.1 in /bff ([#418](https://github.com/schillpeet/ftree/issues/418)) ([1bd5edf](https://github.com/schillpeet/ftree/commit/1bd5edfd540d80c3a7da33d3e8af9fef280a4846))
-* **repo:** bump googleapis/release-please-action from 5.0.3 to 5.0.4 ([#419](https://github.com/schillpeet/ftree/issues/419)) ([fe6d948](https://github.com/schillpeet/ftree/commit/fe6d94886203860f69e758265bda0636ab6ef121))
+* update dependencies with dependabot ([#418](https://github.com/schillpeet/ftree/issues/418), [#419](https://github.com/schillpeet/ftree/issues/419))
 
 ## [0.45.0](https://github.com/schillpeet/ftree/compare/v0.44.5...v0.45.0) (2026-12-19)
 
