@@ -1,7 +1,7 @@
 // Run with `node app/properties.check.ts`: property-based checks with fast-check, which feed hundreds of random
 // inputs to the pure helpers that handle typed names and URL segments and assert what must hold for every one of them.
 import assert from 'node:assert/strict';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { normalize, searchMembers } from './nameSearch.ts';
 import { shortFirstName, splitName } from './names.ts';
 import { RESERVED_SLUGS, familyOfSlug, isTreeSlug } from './slugRoute.ts';
