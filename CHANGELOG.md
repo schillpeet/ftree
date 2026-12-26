@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.45.1](https://github.com/schillpeet/ftree/compare/v0.45.0...v0.45.1) (2026-12-26)
+
+
+### Dependencies
+
+* update dependencies with dependabot ([#418](https://github.com/schillpeet/ftree/issues/418), [#419](https://github.com/schillpeet/ftree/issues/419))
+
 ## [0.45.0](https://github.com/schillpeet/ftree/compare/v0.44.5...v0.45.0) (2026-12-19)
 
 
