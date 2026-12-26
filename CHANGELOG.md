@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.45.2](https://github.com/schillpeet/ftree/compare/v0.45.1...v0.45.2) (2026-12-26)
+
+
+### Dependencies
+
+* **repo:** bump node from `1314fb3` to `83d923b` in /ui ([#420](https://github.com/schillpeet/ftree/issues/420)) ([aeed722](https://github.com/schillpeet/ftree/commit/aeed7220e2be07dad729a4ac922a359e50522ffa))
+* **ui:** bump eslint-config-next from 16.5.1 to 16.5.3 in /ui ([#423](https://github.com/schillpeet/ftree/issues/423)) ([741271b](https://github.com/schillpeet/ftree/commit/741271b3a7465c937a6588e3b3014bb9f35c398a))
+* **ui:** bump fast-check from 4.11.0 to 5.0.1 in /ui ([#424](https://github.com/schillpeet/ftree/issues/424)) ([79225c1](https://github.com/schillpeet/ftree/commit/79225c1942e8accfba0d383d0ccf7f16f1100e28))
+* **ui:** bump html-to-image from 1.11.13 to 2.3.3 in /ui ([#422](https://github.com/schillpeet/ftree/issues/422)) ([d224eb1](https://github.com/schillpeet/ftree/commit/d224eb1e50cc10fa1f1ccd3c5eed6f0a47cdedd1))
+* **ui:** bump next from 16.5.1 to 16.5.3 in /ui ([#421](https://github.com/schillpeet/ftree/issues/421)) ([a89ec23](https://github.com/schillpeet/ftree/commit/a89ec23fe60005fa1abe5fd904aafc151078de68))
+* **ui:** bump orval from 8.53.0 to 8.55.0 in /ui ([#425](https://github.com/schillpeet/ftree/issues/425)) ([885e0a6](https://github.com/schillpeet/ftree/commit/885e0a64001acc93a10508585448cefb2358a20a))
+
 ## [0.45.1](https://github.com/schillpeet/ftree/compare/v0.45.0...v0.45.1) (2026-12-26)
 
 
